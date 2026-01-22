@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BuildPro Construction — Quality Builds Since 2015</title>
+  <meta name="description" content="Professional construction services in Dar es Salaam. Residential, commercial, renovations & project management."/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #1e3a8a;       /* deep blue */
+      --primary-dark: #172554;
+      --accent: #f97316;         /* orange for construction feel */
+      --light: #f8fafc;
+      --gray: #64748b;
+      --dark: #0f172a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Hero */
+    header {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(rgba(30, 58, 138, 0.75), rgba(30, 58, 138, 0.85)),
+                  url('https://images.unsplash.com/photo-1581092160560-1c1e428e9d65?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      transition: background 0.4s;
+    }
+
+    nav.scrolled {
+      background: var(--dark);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero-content {
+      max-width: 700px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 8vw, 5.5rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px rgba(249,115,22,0.3);
+    }
+
+    .btn:hover {
+      background: #ea580c;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(249,115,22,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      margin-left: 1.5rem;
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--dark);
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 0;
+    }
+
+    h2 {
+      font-size: 3.2rem;
+      text-align: center;
+      margin-bottom: 3.5rem;
+      color: var(--primary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1.8rem;
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Stats */
+    .stats {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .stats .grid-3 {
+      gap: 4rem;
+    }
+
+    .stat-number {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    /* CTA */
+    .cta {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .cta h2 {
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #020617;
+      color: #94a3b8;
+      padding: 60px 0 20px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1.5rem 0 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* you can add mobile menu later */
+      }
+      
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-container container">
+      <div class="logo">BuildPro</div>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="hero-content">
+      <h1>Building Tomorrow's Tanzania Today</h1>
+      <p>Quality construction, on-time delivery, and exceptional craftsmanship across Dar es Salaam and beyond.</p>
+      <div>
+        <a href="#contact" class="btn">Get a Free Quote</a>
+        <a href="#projects" class="btn btn-outline">View Our Work</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="services">
+    <div class="container">
+      <h2>Our Core Services</h2>
+      <div class="grid-3">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Residential Construction">
+          <div class="card-content">
+            <h3>Residential Construction</h3>
+            <p>Modern family homes, luxury villas, apartments and townhouses built to the highest standards.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1541888946425-4241e6c86c11?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Commercial Buildings">
+          <div class="card-content">
+            <h3>Commercial & Industrial</h3>
+            <p>Office blocks, warehouses, retail spaces, factories — built for function and impressive appearance.</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58caa5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Renovation">
+          <div class="card-content">
+            <h3>Renovation & Remodeling</h3>
+            <p>Complete home/office refurbishments, extensions, interior redesigns and structural upgrades.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="grid-3">
+        <div>
+          <div class="stat-number">280+</div>
+          <p>Projects Completed</p>
+        </div>
+        <div>
+          <div class="stat-number">12</div>
+          <p>Years Experience</p>
+        </div>
+        <div>
+          <div class="stat-number">98%</div>
+          <p>Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Featured Projects</h2>
+      <!-- You can add more cards or use a lightbox gallery later -->
+      <div class="grid-3">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1602940659805-9d8e9650c666?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Modern Villa">
+          <div class="card-content">
+            <h3>Oyster Bay Luxury Villa</h3>
+            <p>2024 • 650 m² • Complete turnkey residence</p>
+          </div>
+        </div>
+        <!-- Add 2–4 more project cards here -->
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta">
+    <div class="container">
+      <h2>Ready to Start Your Next Project?</h2>
+      <p style="font-size:1.3rem; max-width:600px; margin:0 auto 2.5rem;">Contact us today for a free consultation and detailed quotation.</p>
+      <a href="tel:+255123456789" class="btn" style="font-size:1.3rem; padding:1.3rem 3rem;">Call Now: +255 123 456 789</a>
+      <p style="margin-top:2rem;">or email: info@buildpro.co.tz</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="logo" style="font-size:2.2rem; color:var(--accent); margin-bottom:1.5rem;">BuildPro</div>
+      <p>Dar es Salaam • Quality Construction & Project Management</p>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <p style="margin-top:2rem; font-size:0.95rem;">© 2026 BuildPro Construction. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple scroll effect for navbar
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>
